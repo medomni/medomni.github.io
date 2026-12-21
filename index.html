@@ -65,7 +65,8 @@ h2{font-size:clamp(30px,3.6vw,44px);line-height:1.05;margin:0 0 12px;font-weight
 .tag{display:inline-block;margin-left:8px;padding:1px 9px;border-radius:999px;font-size:12px;font-weight:600;vertical-align:2px;color:var(--navy)}
 .tag.t{background:var(--sky)}.tag.c{background:var(--mint)}
 .groups b,.groups a{font-weight:600;text-decoration:none}
-.groups a{color:light-dark(#1769a8,#4cc3f0)}
+.groups .t{color:light-dark(#1769a8,#4cc3f0)}.groups .c{color:light-dark(#0b7d5c,#6bf5c0)}
+.groups .tag{color:var(--navy)}
 .groups a:hover{text-decoration:underline}
 @media(max-width:820px){.groups{gap:32px;grid-template-columns:minmax(0,1fr)}}
 .banner{margin-top:56px;padding-block:28px;border-block:1px solid var(--line);display:flex;flex-wrap:wrap;gap:16px 24px;justify-content:center;align-items:center}
@@ -160,7 +161,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 28px;padding-block:28px}
   const P=(n,a,c,u)=>({n,a,c,u});
   const team=[P("Bosong Huang",[1],0,"https://bosonhwang.github.io/"),P("Timo Stoffregen",[2],0,"https://timostoff.github.io/"),P("Xiaoda Wang",[4,5],0,"https://ignite-abd.github.io/"),P("Patrick Langer",[2,6,7],0,"https://agenticsystemslab.org/team/patrick-langer"),P("Xianglong Bao",[1],0,"https://xianglong-bao.github.io/"),P("Nicolas Zumarraga",[7],0,"https://www.agenticsystemslab.org/team/nicolas-zumarraga"),P("Qingren Yao",[8],0,"https://qingrenn.github.io/"),P("Yi Xiao",[1],0,"https://felixzzzxy.github.io/"),P("Ming Lu",[9],1),P("Bomin Ko",[18],1),P("Jianming Wei",[17],1,"https://www.linkedin.com/in/jianming-wei-2962a22a4/"),P("De Rong Loh",[14],1,"https://www.linkedin.com/in/lohderong/"),P("Zengxiang Li",[15,16],0,"https://lizengxiang.github.io/"),P("Andrew Fu Wah Ho",[12,11,14],1,"https://www.duke-nus.edu.sg/directory/detail/Ho-Fu-Wah-Andrew")];
   const board=[P("Shirui Pan",[1],0,"https://shiruipan.github.io/"),P("Ming Jin",[1],0,"https://kimmeen.github.io/"),P("Carl Yang",[5],0,"https://www.cs.emory.edu/~jyang71/"),P("Nan Liu",[13],1,"https://www.duke-nus.edu.sg/directory/detail/liu-nan"),P("Vinod Gopalan",[18],1,"https://experts.griffith.edu.au/9710-vinod-gopalan")];
-  const li=p=>`<li>${p.u?`<a href="${p.u}" target="_blank" rel="noopener">${p.n}</a>`:`<b>${p.n}</b>`}<span class="tag ${p.c?'c':'t'}">${p.c?'Clinical':'Technical'}</span><small>${p.a.map(i=>I[i]).join(' · ')||'&nbsp;'}</small></li>`;
+  const li=p=>`<li>${p.u?`<a class="${p.c?'c':'t'}" href="${p.u}" target="_blank" rel="noopener">${p.n}</a>`:`<b class="${p.c?'c':'t'}">${p.n}</b>`}<span class="tag ${p.c?'c':'t'}">${p.c?'Clinical':'Technical'}</span><small>${p.a.map(i=>I[i]).join(' · ')||'&nbsp;'}</small></li>`;
   document.getElementById('groups').innerHTML=
     `<div><h3>Team members</h3><ul>${team.map(li).join('')}</ul></div>`+
     `<div><h3>Advisory committee</h3><ul>${board.map(li).join('')}</ul></div>`;
